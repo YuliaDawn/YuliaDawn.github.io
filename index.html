@@ -630,9 +630,25 @@ svg.pipe text.lt{fill:#fff!important}
 /* pointed box = navy glass, same as the cube */
 svg.pipe rect.hot.lit{fill:#0E2A4A!important;stroke:#5FD6FF!important;stroke-width:2!important;filter:drop-shadow(0 0 9px rgba(41,181,232,.9))!important}
 svg.pipe text.lt{fill:#fff!important}
+
+/* ====== solid right-angle connectors ====== */
+.wire path{fill:none!important;stroke:#B9DDF1!important;stroke-width:3.2!important;stroke-linejoin:round;stroke-linecap:round}
+.flowx path{fill:none;stroke:#0F7BB5;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 99999;filter:drop-shadow(0 0 3px rgba(41,181,232,.95))}
+.jdots circle{fill:#1580B8;stroke:#fff;stroke-width:1.5}
+.pipe rect.hot:not(.lit){filter:drop-shadow(0 3px 6px rgba(11,37,69,.12))}
+.pipe .col rect{fill:rgba(255,255,255,.45)}
+svg.pipe .bSrc rect:not(.lit){fill:url(#gSrc)!important}
+svg.pipe .bAz rect:not(.lit){fill:url(#gAz)!important}
+svg.pipe .bSf rect:not(.lit),svg.pipe .bDel rect:not(.lit){fill:url(#gSf)!important}
+svg.pipe .bVault rect:not(.grp):not(.lit){fill:url(#gVt)!important}
+svg.pipe .bDbt rect:not(.lit){fill:url(#gDbt)!important}
+svg.pipe .bCi rect:not(.lit){fill:url(#gCi)!important}
+svg.pipe .bBi rect:not(.lit){fill:url(#gBi)!important}
+svg.pipe .col rect{fill:rgba(255,255,255,.62)!important;stroke:none!important}
+svg.pipe .tile{filter:drop-shadow(0 2px 4px rgba(11,37,69,.25))}
 </style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gtile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D6E96"/><stop offset=".72" stop-color="#0B2545"/></linearGradient><linearGradient id="gSrc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F0F3F7"/></linearGradient><linearGradient id="gAz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ECEEFB"/></linearGradient><linearGradient id="gSf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E6F3FA"/></linearGradient><linearGradient id="gDbt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FBEFE6"/></linearGradient><linearGradient id="gCi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E8F4EE"/></linearGradient><linearGradient id="gBi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFF3D1"/></linearGradient><linearGradient id="gVt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D9EDF7"/></linearGradient></defs></svg>
 
 <header class="bar"><div class="wrap">
   <a class="logo" href="#top" aria-label="Yu Duan, home">
@@ -703,122 +719,96 @@ svg.pipe text.lt{fill:#fff!important}
   <defs>
     
     
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F4E79"/></marker>
-    <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B4602A"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1580B8"/></marker><filter id="pg" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     
   </defs>
 
-  <!-- column headings -->
-  <text class="h" x="95" y="70" text-anchor="middle">Source systems</text>
-
-  <!-- Azure panel -->
-  <rect x="195" y="40" width="150" height="430" rx="16" class="pAz"/>
-  <text class="ph" x="212" y="70" fill="#3E4AA6">Azure</text>
-
-  <!-- Snowflake panel -->
-  <rect x="370" y="40" width="690" height="430" rx="16" class="pSf"/>
-  <text class="ph" x="388" y="70" fill="#1A6F99">Snowflake</text>
-
-  <!-- stage columns -->
-  <g class="col">
-    <rect x="385" y="85" width="112" height="370" rx="10"/>
-    <rect x="507" y="85" width="112" height="370" rx="10"/>
-    <rect x="629" y="85" width="112" height="370" rx="10"/>
-    <rect x="751" y="85" width="152" height="370" rx="10"/>
-    <rect x="913" y="85" width="132" height="370" rx="10"/>
-  </g>
-  <g class="h">
-    <text x="441" y="112" text-anchor="middle">Ingestion</text>
-    <text x="563" y="112" text-anchor="middle">Landing zone</text>
-    <text x="685" y="112" text-anchor="middle">Staging area</text>
-    <text x="827" y="112" text-anchor="middle">Warehouse layer</text>
-    <text x="979" y="112" text-anchor="middle">Delivery layer</text>
-  </g>
-  <g class="num">
-    <circle cx="510" cy="85" r="13"/><text x="510" y="90">1</text>
-    <circle cx="632" cy="85" r="13"/><text x="632" y="90">2</text>
-    <circle cx="754" cy="85" r="13"/><text x="754" y="90">3</text>
-    <circle cx="916" cy="85" r="13"/><text x="916" y="90">4</text>
-  </g>
-
-  <!-- dbt panel -->
-  <rect x="440" y="505" width="750" height="100" rx="16" class="pDbt"/>
-  <text class="ph" x="470" y="562" fill="#9A4F1E" style="font-size:19px">dbt Cloud</text>
-  <text class="h" x="760" y="495" text-anchor="middle" style="fill:#9A4F1E">Transformation</text>
-
-  <!-- ===== flows (drawn under boxes) ===== -->
+  <g class="tile" transform="translate(10,51)"><rect width="28" height="28" rx="8" fill="url(#gtile)" stroke="#82E1FF" stroke-width="1"/><g transform="translate(5,5) scale(.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g></g><text class="ph" x="46" y="70" fill="#13263B">Sources</text>
+  <rect class="pAz" x="185" y="40" width="130" height="430" rx="16"/>
+  <g class="tile" transform="translate(197,51)"><rect width="28" height="28" rx="8" fill="url(#gtile)" stroke="#82E1FF" stroke-width="1"/><g transform="translate(5,5) scale(.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 11.6 3.3 3.3 0 0 0 7 18z"/></g></g><text class="ph" x="233" y="70" fill="#3E4AA6">Azure</text>
+  <rect class="pSf" x="352" y="40" width="740" height="430" rx="16"/>
+  <g class="tile" transform="translate(366,51)"><rect width="28" height="28" rx="8" fill="url(#gtile)" stroke="#82E1FF" stroke-width="1"/><g transform="translate(5,5) scale(.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></g></g><text class="ph" x="402" y="70" fill="#1A6F99">Snowflake</text>
+  <g class="col"><rect x="370" y="85" width="108" height="370" rx="10"/><rect x="512" y="85" width="100" height="370" rx="10"/><rect x="646" y="85" width="100" height="370" rx="10"/><rect x="780" y="85" width="140" height="370" rx="10"/><rect x="954" y="85" width="124" height="370" rx="10"/></g>
+  <g class="h"><text x="424" y="112" text-anchor="middle">Ingestion</text><text x="562" y="112" text-anchor="middle">Landing zone</text><text x="696" y="112" text-anchor="middle">Staging area</text><text x="850" y="112" text-anchor="middle">Warehouse layer</text><text x="1016" y="112" text-anchor="middle">Delivery layer</text></g>
+  <g class="num"><circle cx="475" cy="85" r="13"/><text x="475" y="90">1</text><circle cx="609" cy="85" r="13"/><text x="609" y="90">2</text><circle cx="743" cy="85" r="13"/><text x="743" y="90">3</text><circle cx="917" cy="85" r="13"/><text x="917" y="90">4</text><circle cx="1075" cy="85" r="13"/><text x="1075" y="90">5</text></g>
+  <rect class="pDbt" x="440" y="505" width="750" height="100" rx="16"/>
+  <g class="tile" transform="translate(462,541)"><rect width="28" height="28" rx="8" fill="url(#gtile)" stroke="#82E1FF" stroke-width="1"/><g transform="translate(5,5) scale(.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></g></g><text class="ph" x="500" y="562" fill="#9A4F1E" style="font-size:19px">dbt Cloud</text>
+  <text class="h" x="773" y="495" text-anchor="middle" style="fill:#9A4F1E">Transformation</text>
   <g class="wire">
-    <path id="w1" d="M170 140 L200 140"/>
-    <path id="w2" d="M170 260 C188 260 182 140 200 140"/>
-    <path id="w3" d="M170 380 C190 380 180 140 200 140"/>
-    <path id="w4" d="M270 170 L270 228"/>
-    <path id="w5" d="M270 288 L270 348"/>
-    <path id="w6" d="M345 380 C368 380 368 175 395 175"/>
-    <path id="w7" d="M441 200 L441 238"/>
-    <path id="w8" d="M487 258 L515 258"/>
-    <path id="w9" d="M609 258 L637 258"/>
-    <path id="w10" d="M731 258 L759 258"/>
-    <path id="w11" d="M827 335 L827 355"/>
-    <path id="w12" d="M895 200 L921 200"/>
-    <path id="w13" d="M979 232 L979 278"/>
-    <path id="w14" d="M1037 305 L1078 305"/>
+    <path marker-end="url(#ah)" d="M142 140 H200"/>
+    <path d="M142 260 H171"/>
+    <path d="M142 380 H171 V140"/>
+    <path marker-end="url(#ah)" d="M250 170 V230"/>
+    <path marker-end="url(#ah)" d="M250 290 V350"/>
+    <path marker-end="url(#ah)" d="M300 380 H335 V157 H380"/>
+    <path marker-end="url(#ah)" d="M424 180 V239"/>
+    <path marker-end="url(#ah)" d="M468 258 H522"/>
+    <path marker-end="url(#ah)" d="M602 258 H656"/>
+    <path marker-end="url(#ah)" d="M736 258 H790"/>
+    <path marker-end="url(#ah)" d="M850 300 V342"/>
+    <path marker-end="url(#ah)" d="M910 200 H964"/>
+    <path marker-end="url(#ah)" d="M1016 232 V282"/>
+    <path marker-end="url(#ah)" d="M1068 306 H1124"/>
+    <path marker-end="url(#ah)" d="M696 525 V456"/>
+    <path marker-end="url(#ah)" d="M850 525 V456"/>
+    <path marker-end="url(#ah)" d="M1016 525 V456"/>
   </g>
-  <g class="flow" stroke="#1F5FBF" marker-end="url(#ah)">
-    <use href="#w1"/><use href="#w2"/><use href="#w3"/><use href="#w4"/><use href="#w5"/><use href="#w6"/><use href="#w7"/>
-    <use href="#w8"/><use href="#w9"/><use href="#w10"/><use href="#w11"/><use href="#w12"/><use href="#w13"/><use href="#w14"/>
+  <g class="flowx">
+    <path d="M142 140 H200"/>
+    <path d="M142 260 H171"/>
+    <path d="M142 380 H171 V140"/>
+    <path d="M250 170 V230"/>
+    <path d="M250 290 V350"/>
+    <path d="M300 380 H335 V157 H380"/>
+    <path d="M424 180 V239"/>
+    <path d="M468 258 H522"/>
+    <path d="M602 258 H656"/>
+    <path d="M736 258 H790"/>
+    <path d="M850 300 V342"/>
+    <path d="M910 200 H964"/>
+    <path d="M1016 232 V282"/>
+    <path d="M1068 306 H1124"/>
+    <path d="M696 525 V456"/>
+    <path d="M850 525 V456"/>
+    <path d="M1016 525 V456"/>
   </g>
-  <g class="flowg" marker-end="url(#ahg)">
-    <path d="M685 525 L685 459"/>
-    <path d="M827 525 L827 459"/>
-    <path d="M979 525 L979 459"/>
-  </g>
-
-  <!-- moving data packets -->
-  <g>
-    <circle r="4.5" fill="#29B5E8"><animateMotion dur="2.4s" repeatCount="indefinite" path="M170 260 C188 260 182 140 200 140"/></circle>
-    <circle r="4.5" fill="#29B5E8"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite" path="M345 380 C368 380 368 175 395 175"/></circle>
-    <circle r="4.5" fill="#29B5E8"><animateMotion dur="3s" repeatCount="indefinite" path="M487 258 L731 258 L759 258"/></circle>
-    <circle r="4.5" fill="#29B5E8"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite" path="M1037 305 L1078 305"/></circle>
-    <circle r="4.5" fill="#29B5E8"><animateMotion dur="1.8s" repeatCount="indefinite" path="M827 525 L827 459"/></circle>
-  </g>
-
-  <!-- ===== boxes ===== -->
+  <g class="jdots"><circle cx="171" cy="140" r="5.5"/><circle cx="171" cy="260" r="5.5"/></g>
   <g class="bSrc">
-    <rect x="20" y="110" width="150" height="60" rx="10"/><text x="95" y="145">Customer Data Hub</text>
-    <rect x="20" y="230" width="150" height="60" rx="10"/><text x="95" y="265">Payment system</text>
-    <rect x="20" y="350" width="150" height="60" rx="10"/><text x="95" y="385">Course management</text>
+    <rect x="8" y="110" width="134" height="60" rx="10"/><text x="75" y="145">Customer Data Hub</text>
+    <rect x="8" y="230" width="134" height="60" rx="10"/><text x="75" y="265">Payment system</text>
+    <rect x="8" y="350" width="134" height="60" rx="10"/><text x="75" y="385">Course management</text>
   </g>
   <g class="bAz">
-    <rect x="210" y="110" width="120" height="60" rx="10"/><text x="270" y="145">Blob Storage</text>
-    <rect x="210" y="230" width="120" height="58" rx="10"/><text x="270" y="264">Event Grid</text>
-    <rect x="210" y="350" width="120" height="60" rx="10"/><text x="270" y="385">Storage queue</text>
+    <rect x="200" y="110" width="100" height="60" rx="10"/><text x="250" y="145">Blob Storage</text>
+    <rect x="200" y="230" width="100" height="60" rx="10"/><text x="250" y="265">Event Grid</text>
+    <rect x="200" y="350" width="100" height="60" rx="10"/><text x="250" y="385">Storage queue</text>
   </g>
   <g class="bSf">
-    <rect x="395" y="150" width="92" height="50" rx="8"/><text x="441" y="171">Notification</text><text x="441" y="186">integration</text>
-    <rect x="395" y="240" width="92" height="38" rx="8"/><text x="441" y="264">Snowpipe</text>
-    <rect x="517" y="228" width="92" height="60" rx="8"/><text x="563" y="263">Raw data</text>
-    <rect x="639" y="228" width="92" height="60" rx="8"/><text x="685" y="255">Staging</text><text x="685" y="271">views</text>
+    <rect x="380" y="135" width="88" height="45" rx="8"/><text x="424" y="153">Notification</text><text x="424" y="168">integration</text>
+    <rect x="380" y="239" width="88" height="38" rx="8"/><text x="424" y="263">Snowpipe</text>
+    <rect x="522" y="228" width="80" height="60" rx="8"/><text x="562" y="263">Raw data</text>
+    <rect x="656" y="228" width="80" height="60" rx="8"/><text x="696" y="255">Staging</text><text x="696" y="271">views</text>
   </g>
   <g class="bVault">
-    <rect class="grp" x="761" y="128" width="132" height="207" rx="10"/>
-    <text class="glabel" x="827" y="148">Raw vault</text>
-    <rect x="773" y="160" width="108" height="42" rx="7"/><text x="827" y="186">Hubs</text>
-    <rect x="773" y="210" width="108" height="42" rx="7"/><text x="827" y="236">Links</text>
-    <rect x="773" y="260" width="108" height="42" rx="7"/><text x="827" y="286">Satellites</text>
-    <rect class="bv" x="761" y="357" width="132" height="46" rx="8"/><text x="827" y="385">Business vault</text>
+    <rect class="grp" x="790" y="128" width="120" height="172" rx="10"/>
+    <text class="glabel" x="850" y="148">Raw vault</text>
+    <rect x="800" y="158" width="100" height="38" rx="7"/><text x="850" y="182">Hubs</text>
+    <rect x="800" y="204" width="100" height="38" rx="7"/><text x="850" y="228">Links</text>
+    <rect x="800" y="250" width="100" height="38" rx="7"/><text x="850" y="274">Satellites</text>
+    <rect class="bv" x="790" y="342" width="120" height="46" rx="8"/><text x="850" y="370">Business vault</text>
   </g>
   <g class="bDel">
-    <rect x="923" y="168" width="112" height="64" rx="10"/><text x="979" y="196">Fact &amp;</text><text x="979" y="212">dimension tables</text>
-    <rect class="dark" x="923" y="280" width="112" height="50" rx="10"/><text x="979" y="310">Views</text>
+    <rect x="964" y="168" width="104" height="64" rx="10"/><text x="1016" y="196">Fact &amp;</text><text x="1016" y="212">dimension tables</text>
+    <rect class="dark" x="964" y="282" width="104" height="48" rx="10"/><text x="1016" y="311">Views</text>
   </g>
   <g class="bBi">
-    <rect x="1080" y="278" width="105" height="54" rx="10"/><text x="1132" y="310">Power BI</text>
+    <rect x="1124" y="280" width="72" height="52" rx="10"/><text x="1160" y="311">Power BI</text>
   </g>
   <g class="bDbt">
-    <rect x="630" y="525" width="110" height="50" rx="9"/><text x="685" y="555">Staging models</text>
-    <rect x="762" y="525" width="130" height="50" rx="9"/><text x="827" y="555">Incremental models</text>
-    <rect x="914" y="525" width="130" height="50" rx="9"/><text x="979" y="555">Star schema models</text>
-    <rect x="1070" y="525" width="105" height="50" rx="9"/><text x="1122" y="555">dbt tests</text>
+    <rect x="641" y="525" width="110" height="50" rx="9"/><text x="696" y="555">Staging models</text>
+    <rect x="785" y="525" width="130" height="50" rx="9"/><text x="850" y="555">Incremental models</text>
+    <rect x="951" y="525" width="130" height="50" rx="9"/><text x="1016" y="555">Star schema models</text>
+    <rect x="1097" y="525" width="88" height="50" rx="9"/><text x="1141" y="555">dbt tests</text>
   </g>
 </svg>
     </div>
@@ -831,107 +821,91 @@ svg.pipe text.lt{fill:#fff!important}
     <div class="scroll">
 <svg class="pipe" viewBox="0 0 1200 580" role="img" aria-label="CITIC aiBank data integration: on-premises SQL Server and Kafka to Azure, Snowpipe into Snowflake, Data Vault 2.0 and dimensional data marts, with dbt Core and Snowpark, deployed by Azure DevOps and Terraform">
   <defs>
-    <marker id="bh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F4E79"/></marker>
-    <marker id="bhg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B4602A"/></marker>
+    <filter id="pg2" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="bh" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1580B8"/></marker>
   </defs>
-  <!-- panels -->
-  <rect x="20" y="40" width="150" height="390" rx="16" class="pOn"/>
-  <text class="ph" x="36" y="70" fill="#13263B">On-premises</text>
-  <rect x="215" y="40" width="185" height="390" rx="16" class="pAz"/>
-  <text class="ph" x="231" y="70" fill="#3E4AA6">Azure</text>
-  <rect x="420" y="40" width="760" height="390" rx="16" class="pSf"/>
-  <text class="ph" x="438" y="70" fill="#1A6F99">Snowflake</text>
-  <g class="col">
-    <rect x="435" y="85" width="120" height="330" rx="10"/>
-    <rect x="570" y="85" width="125" height="330" rx="10"/>
-    <rect x="710" y="85" width="195" height="330" rx="10"/>
-    <rect x="920" y="85" width="245" height="330" rx="10"/>
-  </g>
-  <g class="h">
-    <text x="495" y="112" text-anchor="middle">Ingestion</text>
-    <text x="632" y="112" text-anchor="middle">Landing zone</text>
-    <text x="807" y="112" text-anchor="middle">Data Vault 2.0</text>
-    <text x="1042" y="112" text-anchor="middle">Data marts</text>
-  </g>
-  <g class="num">
-    <circle cx="438" cy="85" r="13"/><text x="438" y="90">1</text>
-    <circle cx="573" cy="85" r="13"/><text x="573" y="90">2</text>
-    <circle cx="713" cy="85" r="13"/><text x="713" y="90">3</text>
-    <circle cx="923" cy="85" r="13"/><text x="923" y="90">4</text>
-  </g>
-  <!-- bottom panels -->
-  <rect x="20" y="460" width="380" height="105" rx="16" class="pCi"/>
-  <text class="ph" x="38" y="490" fill="#2B7A5E">CI/CD</text>
-  <rect x="420" y="460" width="760" height="105" rx="16" class="pDbt"/>
-  <text class="ph" x="440" y="490" fill="#9A4F1E">Transformation</text>
 
-  <!-- wires -->
+  <rect class="pOn" x="10" y="40" width="140" height="390" rx="16"/>
+  <g class="tile" transform="translate(22,51)"><rect width="28" height="28" rx="8" fill="url(#gtile)" stroke="#82E1FF" stroke-width="1"/><g transform="translate(5,5) scale(.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g></g><text class="ph" x="57" y="70" fill="#13263B">On-premises</text>
+  <rect class="pAz" x="200" y="40" width="150" height="390" rx="16"/>
+  <g class="tile" transform="translate(212,51)"><rect width="28" height="28" rx="8" fill="url(#gtile)" stroke="#82E1FF" stroke-width="1"/><g transform="translate(5,5) scale(.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 11.6 3.3 3.3 0 0 0 7 18z"/></g></g><text class="ph" x="248" y="70" fill="#3E4AA6">Azure</text>
+  <rect class="pSf" x="385" y="40" width="795" height="390" rx="16"/>
+  <g class="tile" transform="translate(399,51)"><rect width="28" height="28" rx="8" fill="url(#gtile)" stroke="#82E1FF" stroke-width="1"/><g transform="translate(5,5) scale(.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></g></g><text class="ph" x="435" y="70" fill="#1A6F99">Snowflake</text>
+  <g class="col"><rect x="400" y="85" width="116" height="330" rx="10"/><rect x="552" y="85" width="124" height="330" rx="10"/><rect x="712" y="85" width="194" height="330" rx="10"/><rect x="942" y="85" width="224" height="330" rx="10"/></g>
+  <g class="h"><text x="458" y="112" text-anchor="middle">Ingestion</text><text x="614" y="112" text-anchor="middle">Landing zone</text><text x="809" y="112" text-anchor="middle">Data Vault 2.0</text><text x="1054" y="112" text-anchor="middle">Data marts</text></g>
+  <g class="num"><circle cx="513" cy="85" r="13"/><text x="513" y="90">1</text><circle cx="673" cy="85" r="13"/><text x="673" y="90">2</text><circle cx="903" cy="85" r="13"/><text x="903" y="90">3</text><circle cx="1163" cy="85" r="13"/><text x="1163" y="90">4</text></g>
+  <rect class="pCi" x="10" y="460" width="330" height="105" rx="16"/>
+  <g class="tile" transform="translate(22,471)"><rect width="28" height="28" rx="8" fill="url(#gtile)" stroke="#82E1FF" stroke-width="1"/><g transform="translate(5,5) scale(.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></g></g><text class="ph" x="58" y="490" fill="#2B7A5E">CI/CD</text>
+  <rect class="pDbt" x="385" y="460" width="795" height="105" rx="16"/>
+  <g class="tile" transform="translate(399,471)"><rect width="28" height="28" rx="8" fill="url(#gtile)" stroke="#82E1FF" stroke-width="1"/><g transform="translate(5,5) scale(.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></g></g><text class="ph" x="435" y="490" fill="#9A4F1E">Transformation</text>
   <g class="wire">
-    <path id="b1" d="M155 140 L223 140"/>
-    <path id="b2" d="M307 162 L307 188"/>
-    <path id="b3" d="M385 215 L445 215"/>
-    <path id="b4" d="M545 215 L578 215"/>
-    <path id="b5" d="M155 335 L223 335"/>
-    <path id="b6" d="M385 335 L578 335"/>
-    <path id="b7" d="M687 215 C705 215 700 170 718 170"/>
-    <path id="b8" d="M687 335 C712 335 698 170 718 170"/>
-    <path id="b9" d="M807 190 L807 213"/>
-    <path id="b10" d="M807 275 L807 298"/>
-    <path id="b11" d="M897 320 C915 320 912 195 933 195"/>
-    <path id="b12" d="M1042 222 L1042 263"/>
-    <path id="b13" d="M400 512 L428 512"/>
+    <path marker-end="url(#bh)" d="M138 136 H215"/>
+    <path marker-end="url(#bh)" d="M275 160 V200"/>
+    <path marker-end="url(#bh)" d="M335 224 H412"/>
+    <path marker-end="url(#bh)" d="M504 224 H564"/>
+    <path marker-end="url(#bh)" d="M138 335 H215"/>
+    <path marker-end="url(#bh)" d="M335 335 H564"/>
+    <path marker-end="url(#bh)" d="M664 224 H690 V160 H724"/>
+    <path d="M664 335 H690 V224"/>
+    <path marker-end="url(#bh)" d="M809 180 V220"/>
+    <path marker-end="url(#bh)" d="M809 280 V320"/>
+    <path marker-end="url(#bh)" d="M894 340 H924 V195 H954"/>
+    <path marker-end="url(#bh)" d="M1054 222 V280"/>
+    <path marker-end="url(#bh)" d="M340 512 H385"/>
+    <path marker-end="url(#bh)" d="M809 503 V416"/>
+    <path marker-end="url(#bh)" d="M809 472 H1054 V416"/>
   </g>
-  <g class="flow" stroke="#1F5FBF" marker-end="url(#bh)">
-    <use href="#b1"/><use href="#b2"/><use href="#b3"/><use href="#b4"/><use href="#b5"/><use href="#b6"/><use href="#b7"/>
-    <use href="#b8"/><use href="#b9"/><use href="#b10"/><use href="#b11"/><use href="#b12"/><use href="#b13"/>
+  <g class="flowx">
+    <path d="M138 136 H215"/>
+    <path d="M275 160 V200"/>
+    <path d="M335 224 H412"/>
+    <path d="M504 224 H564"/>
+    <path d="M138 335 H215"/>
+    <path d="M335 335 H564"/>
+    <path d="M664 224 H690 V160 H724"/>
+    <path d="M664 335 H690 V224"/>
+    <path d="M809 180 V220"/>
+    <path d="M809 280 V320"/>
+    <path d="M894 340 H924 V195 H954"/>
+    <path d="M1054 222 V280"/>
+    <path d="M340 512 H385"/>
+    <path d="M809 503 V416"/>
+    <path d="M809 472 H1054 V416"/>
   </g>
-  <g class="flowg" marker-end="url(#bhg)">
-    <path d="M807 525 L807 419"/>
-    <path d="M840 525 C840 470 1042 470 1042 419"/>
-  </g>
-  <text x="189" y="322" style="font-size:10.5px;font-weight:600;fill:#66788C">Confluent</text>
-  <text x="189" y="356" style="font-size:10.5px;font-weight:600;fill:#66788C">Replicator</text>
-
-  <!-- packets -->
-  <circle r="4.5" fill="#29B5E8"><animateMotion dur="2.2s" repeatCount="indefinite" path="M155 140 L223 140"/></circle>
-  <circle r="4.5" fill="#29B5E8"><animateMotion dur="2.6s" begin=".6s" repeatCount="indefinite" path="M385 335 L578 335"/></circle>
-  <circle r="4.5" fill="#29B5E8"><animateMotion dur="2.2s" begin=".3s" repeatCount="indefinite" path="M385 215 L445 215"/></circle>
-  <circle r="4.5" fill="#29B5E8"><animateMotion dur="2.4s" repeatCount="indefinite" path="M897 320 C915 320 912 195 933 195"/></circle>
-  <circle r="4.5" fill="#29B5E8"><animateMotion dur="1.8s" repeatCount="indefinite" path="M807 525 L807 419"/></circle>
-
-  <!-- boxes -->
+  <g class="jdots"><circle cx="690" cy="224" r="5.5"/><circle cx="809" cy="472" r="5.5"/></g>
+  <text x="176" y="322" style="font-size:10.5px;font-weight:600;fill:#66788C">Confluent</text>
+  <text x="176" y="356" style="font-size:10.5px;font-weight:600;fill:#66788C">Replicator</text>
   <g class="bSrc">
-    <rect x="35" y="110" width="120" height="60" rx="10"/><text x="95" y="136">Customer Hub</text><text x="95" y="153" style="font-weight:400">SQL Server</text>
-    <rect x="35" y="305" width="120" height="60" rx="10"/><text x="95" y="331">Transactions</text><text x="95" y="348" style="font-weight:400">Kafka</text>
+    <rect x="22" y="106" width="116" height="60" rx="10"/><text x="80" y="132">Customer Hub</text><text x="80" y="149" style="font-weight:400">SQL Server</text>
+    <rect x="22" y="305" width="116" height="60" rx="10"/><text x="80" y="331">Transactions</text><text x="80" y="348" style="font-weight:400">Kafka</text>
   </g>
   <g class="bAz">
-    <rect x="230" y="112" width="155" height="50" rx="10"/><text x="307" y="142">Data Factory</text>
-    <rect x="230" y="190" width="155" height="50" rx="10"/><text x="307" y="220">ADLS Gen2</text>
-    <rect x="230" y="305" width="155" height="60" rx="10"/><text x="307" y="331">Kafka cluster</text><text x="307" y="348" style="font-weight:400">real-time sync</text>
+    <rect x="215" y="112" width="120" height="48" rx="10"/><text x="275" y="141">Data Factory</text>
+    <rect x="215" y="200" width="120" height="48" rx="10"/><text x="275" y="229">ADLS Gen2</text>
+    <rect x="215" y="305" width="120" height="60" rx="10"/><text x="275" y="331">Kafka cluster</text><text x="275" y="348" style="font-weight:400">real-time sync</text>
   </g>
   <g class="bSf">
-    <rect x="447" y="195" width="96" height="40" rx="8"/><text x="495" y="220">Snowpipe</text>
-    <rect x="580" y="190" width="105" height="50" rx="8"/><text x="632" y="211">Customer</text><text x="632" y="227">profiles</text>
-    <rect x="580" y="310" width="105" height="50" rx="8"/><text x="632" y="331">Transaction</text><text x="632" y="347">data</text>
+    <rect x="412" y="204" width="92" height="40" rx="8"/><text x="458" y="229">Snowpipe</text>
+    <rect x="564" y="199" width="100" height="50" rx="8"/><text x="614" y="220">Customer</text><text x="614" y="236">profiles</text>
+    <rect x="564" y="310" width="100" height="50" rx="8"/><text x="614" y="331">Transaction</text><text x="614" y="347">data</text>
   </g>
   <g class="bVault">
-    <rect x="720" y="150" width="174" height="40" rx="8"/><text x="807" y="175">Staging</text>
-    <rect class="grp" x="720" y="215" width="174" height="60" rx="8"/><text x="807" y="240">Raw vault</text><text x="807" y="258" style="font-weight:400;font-size:11.5px">hubs, links, satellites</text>
-    <rect class="bv" x="720" y="300" width="174" height="40" rx="8"/><text x="807" y="325">Business vault</text>
+    <rect x="724" y="140" width="170" height="40" rx="8"/><text x="809" y="165">Staging</text>
+    <rect class="grp" x="724" y="220" width="170" height="60" rx="8"/><text x="809" y="245">Raw vault</text><text x="809" y="263" style="font-weight:400;font-size:11.5px">hubs, links, satellites</text>
+    <rect class="bv" x="724" y="320" width="170" height="40" rx="8"/><text x="809" y="345">Business vault</text>
   </g>
   <g class="bDel">
-    <rect x="935" y="168" width="215" height="54" rx="10"/><text x="1042" y="200">Facts and dimensions</text>
-    <rect class="dark" x="935" y="265" width="215" height="46" rx="10"/><text x="1042" y="293">Bridge tables</text>
+    <rect x="954" y="168" width="200" height="54" rx="10"/><text x="1054" y="200">Facts and dimensions</text>
+    <rect class="dark" x="954" y="280" width="200" height="46" rx="10"/><text x="1054" y="308">Bridge tables</text>
   </g>
   <g class="bCi">
-    <rect x="40" y="503" width="160" height="44" rx="9"/><text x="120" y="530">Azure DevOps</text>
-    <rect x="215" y="503" width="165" height="44" rx="9"/><text x="297" y="530">Terraform</text>
+    <rect x="25" y="503" width="145" height="44" rx="9"/><text x="97" y="530">Azure DevOps</text>
+    <rect x="185" y="503" width="140" height="44" rx="9"/><text x="255" y="530">Terraform</text>
   </g>
   <g class="bDbt">
     <rect x="590" y="503" width="150" height="44" rx="9"/><text x="665" y="530">Snowpark (Python)</text>
-    <rect x="757" y="503" width="100" height="44" rx="9"/><text x="807" y="530">dbt Core</text>
-    <rect x="875" y="503" width="130" height="44" rx="9"/><text x="940" y="530">dbt tests</text>
-    <rect x="1022" y="503" width="140" height="44" rx="9"/><text x="1092" y="530">DAG lineage</text>
+    <rect x="764" y="503" width="90" height="44" rx="9"/><text x="809" y="530">dbt Core</text>
+    <rect x="880" y="503" width="110" height="44" rx="9"/><text x="935" y="530">dbt tests</text>
+    <rect x="1010" y="503" width="140" height="44" rx="9"/><text x="1080" y="530">DAG lineage</text>
   </g>
 </svg>
 
@@ -1093,6 +1067,22 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show
     });
     svg.addEventListener('click',()=>{ const p=pinned; pinned=null; if(p) off(p); });
   });
+})();
+</script>
+<script>
+(function(){
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var STEPS=[[0,0,0,1,2,3,4,5,6,7,8,8,9,10,6,7,8],[0,1,2,3,0,1,4,4,5,6,7,8,4,5,7]];
+document.querySelectorAll('.flowx').forEach(function(g,gi){
+  var ps=g.querySelectorAll('path'),cycle=4600,st=STEPS[gi]||[];
+  ps.forEach(function(p,i){
+    var L=p.getTotalLength(),gap=11,tail=gap*3;
+    p.style.strokeDasharray='0 '+gap+' 0 '+gap+' 0 '+gap+' 0 '+(L+400);
+    var travel=Math.max(650,L*3.8),frac=travel/cycle;
+    p.animate([{strokeDashoffset:tail+6,offset:0},{strokeDashoffset:-(L+6),offset:frac,easing:'linear'},{strokeDashoffset:-(L+6),offset:1}],
+      {duration:cycle,iterations:Infinity,delay:(st[i]!=null?st[i]:i)*300,easing:'cubic-bezier(.25,.6,.3,1)'});
+  });
+});
 })();
 </script>
 </body>
